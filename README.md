@@ -4,10 +4,40 @@
 
 这两个 Codex skill 最初是给我自己用的。现在放出来，方便有同样需求的人做个人学习和非商业研究。
 
-- [论证拆解](argument-decomposition/SKILL.md) 从原文重构前提、结论及推理关系，标出隐含前提和支持缺口。
-- [论证批判](argument-criticism/SKILL.md) 在拆解的基础上检验推理、前提、结构及内在一致性（理论自反性与定义判准），判断各条路线能给结论多少支持。
+## 选择技能
 
-把两个目录并列放进 Codex 的个人技能目录 `~/.codex/skills/`，保留各自的 `references/` 和 `agents/`。可以分别用 `$argument-decomposition` 和 `$argument-criticism` 调用。报告默认跟随提问语言。英文提问使用英文标题和术语，中文报告中的技术标签采用「中文（English）」格式。明确指定输出语言时，以指定语言为准。
+两个技能都属于**论证分析**。按你希望得到的结果选择入口。
+
+| 任务 | 技能 | 适合的问题 |
+| --- | --- | --- |
+| 论证重构 | [论证拆解](argument-decomposition/SKILL.md) · v1.2.0 | 作者从哪些前提出发？推导依赖什么？哪些理由没有说出来？ |
+| 论证评价 | [论证批判](argument-criticism/SKILL.md) · v1.3.0 | 理由足够吗？这一步有没有反例？一条路线失败后，结论还有其他支持吗？ |
+
+只想读懂原文时，选论证拆解。需要评价时，直接选论证批判，它会先完成或复核拆解。两者默认采用二级分析。一级适合把握主线，三级适合核对争议步骤。
+
+## 安装与调用
+
+把 `argument-decomposition/` 和 `argument-criticism/` 并列放进同一个 [Codex 技能目录](https://learn.chatgpt.com/docs/build-skills)，保留各自的 `SKILL.md`、`agents/` 与 `references/`。拆解可单独使用，批判 v1.3.0 与拆解 v1.2.0 配套。
+
+> 请用 $argument-decomposition 拆解下文关于通勤时间的论证，只用一个自然段写清理由如何得出结论。
+
+> 请用 $argument-criticism 判断下文的结论能否成立。如果有多条支持路线，请分别评价。
+
+论证拆解每次只处理一个发言者的一项完整论证。先按所选深度核验，再用一段自然语言写出必要的理由、推导和唯一的最终结论。不输出编号、交锋经过或评价。多条独立论证逐条处理。论证批判须先完成或复核对应拆解，交付前检查每项异议是否抬高了原主张的证明要求。
+
+## 非演绎推理怎么查
+
+1. **拆解**　对每一步找出原结论、直接依据、支持理由与适用条件，保留比较对象和主张强度。按[拆解流程](argument-decomposition/references/non-deductive.md)写回原有四项标注。
+2. **批判**　先按[支持检查](argument-criticism/references/assessment.md#非演绎推理)固定目标，再按[归纳、溯因、类比、因果、证言、实践、规范](argument-criticism/references/non-deductive.md)的相应步骤检查。材料允许时可作概率比较。遇到例外或特殊逻辑时另查[击败、非单调逻辑、反事实与模态](argument-criticism/references/defeat-and-semantics.md)。
+3. **形成判断**　说清每条证据起了什么作用，合并后能支持到哪一步，是否[达到作者的主张](argument-criticism/references/ranking-and-report.md#原论证是否达标)。原论证获得的支持与批判本身的把握分开报告。
+
+例如，同一组罕见错字可以让两种传抄解释都优于独立出错，却无法指出哪一种传抄解释更好。可对读[拆解示例第 6 例](argument-decomposition/references/worked-cases.md#6-同一证据支持哪一项比较)和[对应的批判](argument-criticism/references/examples.md#同一证据的两项比较)。各流程是对所引理论的操作化整理，参考链接供追溯，判断依据和材料范围以具体任务为准。
+
+## 示例与检查
+
+- [拆解示例](argument-decomposition/references/worked-cases.md)展示如何标出隐含前提、假设撤销和多条支持路线。
+- [批判示例](argument-criticism/references/examples.md)展示如何核验反例、评估回应和判断问题的影响范围。
+- [回归测试](argument-criticism/references/regression-cases.md)含 43 项题设和预期判断，第 28–43 项分别给出拆解与批判的核对点。
 
 ## 关于 AI 制作
 
@@ -37,10 +67,30 @@ Copyright © 2026 mangguoMC
 
 I originally made these two Codex skills for my own use. I’m sharing them for personal study and noncommercial research.
 
-- [Argument Decomposition](argument-decomposition/SKILL.md) reconstructs the premises, conclusions, and inferential relationships in a source. It identifies implicit premises and gaps in support.
-- [Argument Criticism](argument-criticism/SKILL.md) uses that reconstruction to evaluate the inferences, premises, structure, and internal consistency of the argument, including theoretical self-application and definition/criterion checks. It assesses how much support each line of reasoning gives the conclusion.
+### Choose a skill
 
-Place both directories side by side in your personal Codex skills directory, `~/.codex/skills/`, keeping the `references/` and `agents/` folders in each. Invoke them with `$argument-decomposition` and `$argument-criticism`. Reports default to the language of your request. English reports use English headings and terminology. Chinese reports give technical labels in Chinese with the English term in parentheses. You can also specify the output language explicitly.
+Both skills are part of the argument analysis collection.
+
+| Task | Skill | Typical question |
+| --- | --- | --- |
+| Reconstruction | [Argument Decomposition](argument-decomposition/SKILL.md) · v1.2.0 | What are the premises, the intermediate conclusions, and the gaps? |
+| Evaluation | [Argument Criticism](argument-criticism/SKILL.md) · v1.3.0 | How well do the reasons support the conclusion? Does another route survive a failed inference? |
+
+Choose Decomposition to reconstruct a text. For an assessment, start with Criticism. It performs or verifies the reconstruction first. Both default to level 2. Use level 1 for the main structure or level 3 for close inspection of disputed steps.
+
+### Install and use
+
+Place `argument-decomposition/` and `argument-criticism/` side by side in the same [Codex skills directory](https://learn.chatgpt.com/docs/build-skills). Keep each folder’s `SKILL.md`, `agents/` and `references/` together. Decomposition works independently. Criticism v1.3.0 uses Decomposition v1.2.0.
+
+> Use $argument-decomposition to reconstruct the argument about commuting time in one paragraph. Preserve the reasons, the connecting steps, and the conclusion.
+
+> Use $argument-criticism to assess the argument. Examine each line of support separately.
+
+Decomposition handles one complete argument by a single speaker at a time. It returns one standalone paragraph in the requested language, with the necessary reasons, intermediate steps, and final conclusion. Numbered checks stay out of the paragraph. Criticism first performs or verifies that reconstruction and checks each objection against the scope and strength of the original claim.
+
+For non-deductive arguments, [reconstruct each step](argument-decomposition/references/non-deductive.md), [assess how the evidence bears on the claim](argument-criticism/references/assessment.md#非演绎推理) and [apply the relevant criteria](argument-criticism/references/non-deductive.md). Check [defeaters and special semantics](argument-criticism/references/defeat-and-semantics.md) when relevant. The two stages share the same internal conclusion numbers.
+
+See the [reconstruction examples](argument-decomposition/references/worked-cases.md), [worked assessments](argument-criticism/references/examples.md), or [43 regression cases](argument-criticism/references/regression-cases.md). The reference files are in Chinese.
 
 ### AI involvement
 
