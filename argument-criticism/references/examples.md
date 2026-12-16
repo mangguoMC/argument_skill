@@ -23,11 +23,11 @@
 
 ### 对象与范围（Object and Scope）
 
-仅依据引文，以 Q 为最终结论，先核验它依赖的中间结论 T。使用论证拆解（Argument Decomposition）v1.2.0，重新作二级拆解（Level 2），采用二级严密批判（Rigorous Criticism）。
+仅依据引文，以 Q 为最终结论，先核验它依赖的中间结论 T。使用论证拆解（Argument Decomposition）v1.2.1，重新作二级拆解（Level 2），采用二级严密批判（Rigorous Criticism）。
 
 ### 前置拆解的核验记录（Argument Decomposition）
 
-下表用于批判时核对依赖。单独调用论证拆解时只交付一个自然段。
+这里展示前置拆解，保留用于批判的编号和依赖，末尾另附自然语言重构。
 
 明确前提（Explicit Premises）为 P1 若 T 则 E，P2 E，P3 若 T 则 Q。
 
@@ -35,6 +35,12 @@
 | --- | --- | --- | --- | --- |
 | C1　T 为真 | P1、P2 | 意图为演绎证明（Deductive Proof） | 实际为肯定后件（Affirming the Consequent），无效（Invalid），记 G1 | 联合（Linked） |
 | C2　Q 为真 | C1、P3 | 演绎（Deduction） | 肯定前件式（Modus Ponens） | 链式与联合（Serial and Linked） |
+
+**最终判断（Overall Assessment）**　从 `C1` 到 `C2` 的推导有效，但 `C1` 尚未得到证明。`G1` 使整条路线不足以证明 `C2`。
+
+**自然语言重构（Natural Language Reconstruction）**
+
+如果理论 T 成立，就会出现现象 E。现象 E 已经出现，因此理论 T 已获证明。只要理论 T 成立，命题 Q 就成立，因此命题 Q 也已获证明。
 
 ### 四维检查（Four Critical Dimensions）
 
@@ -61,7 +67,7 @@
 
 > 甲乙两份抄本有三处相同的罕见错字。若乙照抄甲，或两本分别照抄同一份已有这些错误的底本，出现这组共误的可能性一样高。若两本独立写成，出现这组共误的可能性则小得多。只比较这三种解释，这组共误比起独立出错更有利于两种传抄说，而且在两种传抄说中更有利于乙直接抄甲。
 
-**范围与拆解（Scope and Reconstruction）**　仅用引文，按论证拆解（Argument Decomposition）v1.2.0 重新作二级拆解和二级批判（Level 2）。P1 为共误记录，P2 为两种传抄说对共误预期相同，P3 为独立出错说对共误预期较低。下表汇总两个分别完成拆解和批判的独立任务。每次只检验一个比较，共用材料的编号便于对照。
+**范围与拆解（Scope and Reconstruction）**　仅用引文，按论证拆解（Argument Decomposition）v1.2.1 重新作二级拆解和二级批判（Level 2）。P1 为共误记录，P2 为两种传抄说对共误预期相同，P3 为独立出错说对共误预期较低。下表汇总两个分别完成拆解和批判的独立任务。每次只检验一个比较，共用材料的编号便于对照。
 
 | 目标（Target） | 依据与结构（Grounds and Structure） | 类型与规则（Type and Rule） | 检验（Test） |
 | --- | --- | --- | --- |

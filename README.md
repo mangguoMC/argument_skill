@@ -10,20 +10,20 @@
 
 | 任务 | 技能 | 适合的问题 |
 | --- | --- | --- |
-| 论证重构 | [论证拆解](argument-decomposition/SKILL.md) · v1.2.0 | 作者从哪些前提出发？推导依赖什么？哪些理由没有说出来？ |
-| 论证评价 | [论证批判](argument-criticism/SKILL.md) · v1.3.0 | 理由足够吗？这一步有没有反例？一条路线失败后，结论还有其他支持吗？ |
+| 论证重构 | [论证拆解](argument-decomposition/SKILL.md) · v1.2.1 | 作者从哪些前提出发？推导依赖什么？哪些理由没有说出来？ |
+| 论证评价 | [论证批判](argument-criticism/SKILL.md) · v1.3.1 | 理由足够吗？这一步有没有反例？一条路线失败后，结论还有其他支持吗？ |
 
 只想读懂原文时，选论证拆解。需要评价时，直接选论证批判，它会先完成或复核拆解。两者默认采用二级分析。一级适合把握主线，三级适合核对争议步骤。
 
 ## 安装与调用
 
-把 `argument-decomposition/` 和 `argument-criticism/` 并列放进同一个 [Codex 技能目录](https://learn.chatgpt.com/docs/build-skills)，保留各自的 `SKILL.md`、`agents/` 与 `references/`。拆解可单独使用，批判 v1.3.0 与拆解 v1.2.0 配套。
+把 `argument-decomposition/` 和 `argument-criticism/` 并列放进同一个 [Codex 技能目录](https://learn.chatgpt.com/docs/build-skills)，保留各自的 `SKILL.md`、`agents/` 与 `references/`。拆解可单独使用，批判 v1.3.1 与拆解 v1.2.1 配套。
 
-> 请用 $argument-decomposition 拆解下文关于通勤时间的论证，只用一个自然段写清理由如何得出结论。
+> 请用 $argument-decomposition 完整拆解下文关于通勤时间的论证，展示前提、推导和结论，文末另附一段自然语言重构。
 
 > 请用 $argument-criticism 判断下文的结论能否成立。如果有多条支持路线，请分别评价。
 
-论证拆解每次只处理一个发言者的一项完整论证。先按所选深度核验，再用一段自然语言写出必要的理由、推导和唯一的最终结论。不输出编号、交锋经过或评价。多条独立论证逐条处理。论证批判须先完成或复核对应拆解，交付前检查每项异议是否抬高了原主张的证明要求。
+论证拆解一次处理一个发言者的一项完整论证。先展示目标、必要定义、编号前提、各步推导和最终支持判断，再另起一段，用自然语言连起理由和结论。只有末段省去编号、技术标签和分析者的评价。多条独立论证逐条处理。论证批判须先完成或复核对应的完整拆解，交付前检查每项异议是否抬高了原主张的证明要求。
 
 ## 非演绎推理怎么查
 
@@ -73,22 +73,22 @@ Both skills are part of the argument analysis collection.
 
 | Task | Skill | Typical question |
 | --- | --- | --- |
-| Reconstruction | [Argument Decomposition](argument-decomposition/SKILL.md) · v1.2.0 | What are the premises, the intermediate conclusions, and the gaps? |
-| Evaluation | [Argument Criticism](argument-criticism/SKILL.md) · v1.3.0 | How well do the reasons support the conclusion? Does another route survive a failed inference? |
+| Reconstruction | [Argument Decomposition](argument-decomposition/SKILL.md) · v1.2.1 | What are the premises, the intermediate conclusions, and the gaps? |
+| Evaluation | [Argument Criticism](argument-criticism/SKILL.md) · v1.3.1 | How well do the reasons support the conclusion? Does another route survive a failed inference? |
 
 Choose Decomposition to reconstruct a text. For an assessment, start with Criticism. It performs or verifies the reconstruction first. Both default to level 2. Use level 1 for the main structure or level 3 for close inspection of disputed steps.
 
 ### Install and use
 
-Place `argument-decomposition/` and `argument-criticism/` side by side in the same [Codex skills directory](https://learn.chatgpt.com/docs/build-skills). Keep each folder’s `SKILL.md`, `agents/` and `references/` together. Decomposition works independently. Criticism v1.3.0 uses Decomposition v1.2.0.
+Place `argument-decomposition/` and `argument-criticism/` side by side in the same [Codex skills directory](https://learn.chatgpt.com/docs/build-skills). Keep each folder’s `SKILL.md`, `agents/` and `references/` together. Decomposition works independently. Criticism v1.3.1 uses Decomposition v1.2.1.
 
-> Use $argument-decomposition to reconstruct the argument about commuting time in one paragraph. Preserve the reasons, the connecting steps, and the conclusion.
+> Use $argument-decomposition to show the premises, reasoning, and conclusion of the argument about commuting time. Append a plain-language paragraph reconstructing the argument.
 
 > Use $argument-criticism to assess the argument. Examine each line of support separately.
 
-Decomposition handles one complete argument by a single speaker at a time. It returns one standalone paragraph in the requested language, with the necessary reasons, intermediate steps, and final conclusion. Numbered checks stay out of the paragraph. Criticism first performs or verifies that reconstruction and checks each objection against the scope and strength of the original claim.
+Decomposition covers one complete argument by one speaker at a time. The report shows the objective, relevant definitions, numbered premises, inferences, and assessment of support. It ends with an additional standalone paragraph that restates the argument in plain language without numbers, technical labels, or commentary. Criticism first completes or verifies the full decomposition and checks each objection against the scope and strength of the original claim.
 
-For non-deductive arguments, [reconstruct each step](argument-decomposition/references/non-deductive.md), [assess how the evidence bears on the claim](argument-criticism/references/assessment.md#非演绎推理) and [apply the relevant criteria](argument-criticism/references/non-deductive.md). Check [defeaters and special semantics](argument-criticism/references/defeat-and-semantics.md) when relevant. The two stages share the same internal conclusion numbers.
+For non-deductive arguments, [reconstruct each step](argument-decomposition/references/non-deductive.md), [assess how the evidence bears on the claim](argument-criticism/references/assessment.md#非演绎推理) and [apply the relevant criteria](argument-criticism/references/non-deductive.md). Check [defeaters and special semantics](argument-criticism/references/defeat-and-semantics.md) when relevant. The two stages share the same conclusion numbers.
 
 See the [reconstruction examples](argument-decomposition/references/worked-cases.md), [worked assessments](argument-criticism/references/examples.md), or [43 regression cases](argument-criticism/references/regression-cases.md). The reference files are in Chinese.
 
